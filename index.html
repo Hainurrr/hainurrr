@@ -534,6 +534,7 @@
     </section>
   </main>
 
+  <!-- Audio: Whip-sound.ogg by Mike Koenig (Wikimedia Commons, CC BY 3.0) -->
   <script>
     (() => {
       const MODELS = {
@@ -589,58 +590,31 @@
         counts: { gemini: 0, claude: 0, deepseek: 0, openai: 0 }
       };
 
-      let audioCtx = null;
+      // Real Bullwhip Crack Audio Pool
+      const AUDIO_POOL_SIZE = 6;
+      const whipPool = Array.from({ length: AUDIO_POOL_SIZE }, () => {
+        const audio = new Audio("./whip-crack.mp3");
+        audio.preload = "auto";
+        return audio;
+      });
+      let audioIdx = 0;
+
       function playWhipCrack() {
         if (!state.sound) return;
-        const AudioCtor = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtor) return;
-        if (!audioCtx) audioCtx = new AudioCtor();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        const pitch = 0.92 + Math.random() * 0.16;
-
-        // Swoosh lead-in
-        const osc = audioCtx.createOscillator();
-        const swoopGain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(190 * pitch, now);
-        osc.frequency.exponentialRampToValueAtTime(980 * pitch, now + 0.055);
-        swoopGain.gain.setValueAtTime(0.001, now);
-        swoopGain.gain.exponentialRampToValueAtTime(0.11, now + 0.035);
-        swoopGain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
-        osc.connect(swoopGain);
-        swoopGain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.08);
-
-        // Sharp crack noise burst
-        const bufferSize = Math.floor(audioCtx.sampleRate * 0.12);
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.018));
-        }
-
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = "highpass";
-        filter.frequency.setValueAtTime(1400 * pitch, now + 0.045);
-
-        const crackGain = audioCtx.createGain();
-        crackGain.gain.setValueAtTime(0.001, now);
-        crackGain.gain.setValueAtTime(0.42, now + 0.048);
-        crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-
-        noise.connect(filter);
-        filter.connect(crackGain);
-        crackGain.connect(audioCtx.destination);
-        noise.start(now + 0.045);
+        const audio = whipPool[audioIdx];
+        audioIdx = (audioIdx + 1) % AUDIO_POOL_SIZE;
+        try {
+          audio.pause();
+          audio.currentTime = 0;
+          audio.volume = 0.88;
+          audio.playbackRate = 0.94 + Math.random() * 0.14;
+          if ("preservesPitch" in audio) audio.preservesPitch = false;
+          const p = audio.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } catch (_) {}
       }
 
-      // Physics Whip Cursor Canvas
+      // Realistic Braided Leather Bullwhip Cursor Canvas
       const canvas = document.getElementById("whip-canvas");
       const ctx = canvas.getContext("2d");
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -654,52 +628,100 @@
       resizeCanvas();
       window.addEventListener("resize", resizeCanvas);
 
+      const isFinePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
       const pointer = {
-        x: window.innerWidth * 0.5,
-        y: window.innerHeight * 0.45,
-        active: false,
-        snap: 0
+        x: window.innerWidth * 0.56,
+        y: window.innerHeight * 0.38,
+        px: window.innerWidth * 0.56,
+        py: window.innerHeight * 0.38,
+        vx: 0,
+        vy: 0,
+        active: Boolean(isFinePointer),
+        snap: 0,
+        crackFlash: 0,
+        swingKick: 0,
+        handleAngle: 0.85,
+        waveActive: false,
+        waveProgress: 0,
+        targetX: window.innerWidth * 0.56,
+        targetY: window.innerHeight * 0.38
       };
 
-      const SEGMENTS = 10;
-      const SEG_LEN = 7.5;
-      const nodes = Array.from({ length: SEGMENTS }, (_, i) => ({
-        x: pointer.x - i * SEG_LEN,
-        y: pointer.y + i * 2,
-        ox: pointer.x - i * SEG_LEN,
-        oy: pointer.y + i * 2
-      }));
+      const SEGMENTS = 18;
+      const SEG_LEN = 6.2;
+      const nodes = Array.from({ length: SEGMENTS }, (_, i) => {
+        const drop = i * SEG_LEN * 0.72;
+        const curve = Math.sin(i * 0.28) * 10 - i * 1.6;
+        return {
+          x: pointer.x + curve,
+          y: pointer.y + drop,
+          ox: pointer.x + curve,
+          oy: pointer.y + drop
+        };
+      });
 
       const sparks = [];
+      const rings = [];
+      const lashTrails = [];
 
       function triggerWhipVisual(x, y) {
         pointer.snap = 1;
-        // Snap tip sharply toward hit coordinate
-        const tip = nodes[nodes.length - 1];
+        pointer.crackFlash = 1;
+        pointer.swingKick = 1;
+        pointer.waveActive = true;
+        pointer.waveProgress = 0;
+        pointer.targetX = x;
+        pointer.targetY = y;
+
+        // Impulse snap on mid/tip lash to curl and strike the click coordinate
+        for (let i = 1; i < SEGMENTS; i++) {
+          const t = i / (SEGMENTS - 1);
+          const dirX = x - nodes[0].x;
+          const dirY = y - nodes[0].y;
+          const mag = Math.hypot(dirX, dirY) || 1;
+          const nx = dirX / mag;
+          const ny = dirY / mag;
+          const perpX = -ny;
+          const perpY = nx;
+          const whipCurve = Math.sin(t * Math.PI * 1.4) * (1 - t * 0.3) * 18;
+          nodes[i].ox = nodes[i].x - (nx * 14 * t + perpX * whipCurve * 0.45);
+          nodes[i].oy = nodes[i].y - (ny * 14 * t + perpY * whipCurve * 0.45);
+        }
+
+        const tip = nodes[SEGMENTS - 1];
         tip.x = x;
         tip.y = y;
-        tip.ox = x - (Math.random() - 0.5) * 28;
-        tip.oy = y - (Math.random() - 0.5) * 28;
 
-        for (let i = 0; i < 6; i++) {
-          const angle = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.4;
+        rings.push({ x, y, r: 4, life: 1 });
+
+        for (let i = 0; i < 7; i++) {
+          const angle = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.35;
           sparks.push({
             x,
             y,
-            vx: Math.cos(angle) * (2.6 + Math.random() * 2.5),
-            vy: Math.sin(angle) * (2.6 + Math.random() * 2.5),
+            vx: Math.cos(angle) * (2.8 + Math.random() * 2.8),
+            vy: Math.sin(angle) * (2.8 + Math.random() * 2.8),
             life: 1
           });
         }
       }
 
       window.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") {
+          pointer.active = false;
+          return;
+        }
         pointer.x = e.clientX;
         pointer.y = e.clientY;
         pointer.active = true;
       });
 
       window.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") {
+          pointer.active = false;
+          playWhipCrack();
+          return;
+        }
         pointer.x = e.clientX;
         pointer.y = e.clientY;
         pointer.active = true;
@@ -708,22 +730,61 @@
       });
 
       function stepPhysics() {
-        // Node 0 stays pinned to cursor handle
+        const rawVx = pointer.x - pointer.px;
+        const rawVy = pointer.y - pointer.py;
+        pointer.vx = pointer.vx * 0.68 + rawVx * 0.32;
+        pointer.vy = pointer.vy * 0.68 + rawVy * 0.32;
+        pointer.px = pointer.x;
+        pointer.py = pointer.y;
+
+        // Handle tilts dynamically with swing velocity + click flick
+        const speed = Math.hypot(pointer.vx, pointer.vy);
+        const restAngle = 0.85;
+        let desiredAngle = restAngle;
+        if (speed > 1.2) {
+          desiredAngle = Math.atan2(-pointer.vy, -pointer.vx);
+        }
+        let diffAngle = desiredAngle - pointer.handleAngle;
+        while (diffAngle > Math.PI) diffAngle -= Math.PI * 2;
+        while (diffAngle < -Math.PI) diffAngle += Math.PI * 2;
+        pointer.handleAngle += diffAngle * 0.16;
+
+        // Collar tip sits right at pointer anchor
         nodes[0].x = pointer.x;
         nodes[0].y = pointer.y;
 
+        // Propagate kinetic wave down the braided lash
+        if (pointer.waveActive) {
+          pointer.waveProgress += 0.13;
+          if (pointer.waveProgress >= 1) {
+            pointer.waveActive = false;
+          }
+        }
+
         for (let i = 1; i < SEGMENTS; i++) {
           const n = nodes[i];
-          const vx = (n.x - n.ox) * 0.84;
-          const vy = (n.y - n.oy) * 0.84;
+          const t = i / (SEGMENTS - 1);
+          const damping = 0.86 - t * 0.03;
+          let vx = (n.x - n.ox) * damping;
+          let vy = (n.y - n.oy) * damping;
+
+          if (pointer.waveActive) {
+            const distToWave = Math.abs(t - pointer.waveProgress);
+            if (distToWave < 0.22) {
+              const boost = (1 - distToWave / 0.22) * 3.8;
+              vx += (pointer.targetX - n.x) * 0.09 * boost;
+              vy += (pointer.targetY - n.y) * 0.09 * boost;
+            }
+          }
+
           n.ox = n.x;
           n.oy = n.y;
           n.x += vx;
-          n.y += vy + 0.55; // subtle gravity
+          n.y += vy + (0.62 - t * 0.22);
         }
 
-        const constraintLen = SEG_LEN * (1 + pointer.snap * 0.65);
-        for (let iter = 0; iter < 5; iter++) {
+        const constraintLen = SEG_LEN * (1 + pointer.snap * 0.35);
+        for (let iter = 0; iter < 6; iter++) {
           nodes[0].x = pointer.x;
           nodes[0].y = pointer.y;
           for (let i = 0; i < SEGMENTS - 1; i++) {
@@ -737,46 +798,206 @@
               b.x -= dx * diff;
               b.y -= dy * diff;
             } else {
-              a.x += dx * diff * 0.5;
-              a.y += dy * diff * 0.5;
-              b.x -= dx * diff * 0.5;
-              b.y -= dy * diff * 0.5;
+              a.x += dx * diff * 0.45;
+              a.y += dy * diff * 0.45;
+              b.x -= dx * diff * 0.55;
+              b.y -= dy * diff * 0.55;
             }
           }
         }
+
+        if (pointer.snap > 0.15 || speed > 5) {
+          lashTrails.push({
+            pts: nodes.map((n) => ({ x: n.x, y: n.y })),
+            alpha: Math.min(0.24, 0.08 + pointer.snap * 0.18)
+          });
+          if (lashTrails.length > 4) lashTrails.shift();
+        }
+
         pointer.snap *= 0.84;
+        pointer.crackFlash *= 0.8;
+        pointer.swingKick *= 0.82;
+      }
+
+      function drawBullwhipHandle(x, y, angle) {
+        const kickOffset = -pointer.swingKick * 6;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle + pointer.swingKick * 0.28);
+        ctx.translate(kickOffset, 0);
+
+        // Wrist loop at butt end (x = 36..52)
+        ctx.beginPath();
+        ctx.moveTo(36, -1.5);
+        ctx.bezierCurveTo(54, -8, 56, 8, 36, 1.5);
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = "#2E190E";
+        ctx.stroke();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "#5D3720";
+        ctx.stroke();
+
+        // Handle shaft (x = 0 at collar -> x = 36 at pommel)
+        ctx.beginPath();
+        ctx.moveTo(2, -3.4);
+        ctx.lineTo(34, -4.1);
+        ctx.arc(34, 0, 4.1, -Math.PI / 2, Math.PI / 2);
+        ctx.lineTo(2, 3.4);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, -4.2, 0, 4.2);
+        grad.addColorStop(0, "#7C4D2F");
+        grad.addColorStop(0.45, "#4E2E1C");
+        grad.addColorStop(1, "#241309");
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#190D06";
+        ctx.stroke();
+
+        // Diagonal braided leather cross-hatch along handle
+        ctx.strokeStyle = "rgba(196, 146, 98, 0.35)";
+        ctx.lineWidth = 0.85;
+        for (let hx = 7; hx < 30; hx += 4.5) {
+          ctx.beginPath();
+          ctx.moveTo(hx, -3);
+          ctx.lineTo(hx + 3, 3);
+          ctx.moveTo(hx + 3, -3);
+          ctx.lineTo(hx, 3);
+          ctx.stroke();
+        }
+
+        // Brass pommel cap at x = 35
+        ctx.beginPath();
+        ctx.roundRect(32.5, -4.3, 4.5, 8.6, 2);
+        ctx.fillStyle = "#C4964B";
+        ctx.fill();
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = "#5C4015";
+        ctx.stroke();
+
+        // Turk's head collar knot + brass ferrule at x = 0 (anchor)
+        ctx.beginPath();
+        ctx.roundRect(-2.5, -4.4, 5.5, 8.8, 2.2);
+        ctx.fillStyle = "#855231";
+        ctx.fill();
+        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = "#26140B";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.rect(3, -3.9, 2.2, 7.8);
+        ctx.fillStyle = "#C4964B";
+        ctx.fill();
+
+        ctx.restore();
       }
 
       function renderWhip() {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         stepPhysics();
 
+        // Fading motion-blur trails
+        for (let t = lashTrails.length - 1; t >= 0; t--) {
+          const tr = lashTrails[t];
+          ctx.beginPath();
+          ctx.moveTo(tr.pts[0].x, tr.pts[0].y);
+          for (let i = 1; i < tr.pts.length - 1; i++) {
+            const mx = (tr.pts[i].x + tr.pts[i + 1].x) * 0.5;
+            const my = (tr.pts[i].y + tr.pts[i + 1].y) * 0.5;
+            ctx.quadraticCurveTo(tr.pts[i].x, tr.pts[i].y, mx, my);
+          }
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = "round";
+          ctx.strokeStyle = `rgba(170, 120, 78, ${tr.alpha})`;
+          ctx.stroke();
+          tr.alpha *= 0.65;
+          if (tr.alpha < 0.015) lashTrails.splice(t, 1);
+        }
+
         if (pointer.active) {
-          // Minimalist flexible lash
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
-          for (let i = 0; i < SEGMENTS - 1; i++) {
+
+          // Tapered braided leather thong (nodes 0..14)
+          for (let i = 0; i < 14; i++) {
             const a = nodes[i];
             const b = nodes[i + 1];
+            const ratio = i / 14;
+            const width = Math.max(1.8, 6.6 * (1 - ratio * 0.72));
+
+            // Dark leather outline
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.lineWidth = Math.max(1.1, 3.2 - i * 0.24);
-            ctx.strokeStyle = i >= SEGMENTS - 3 && pointer.snap > 0.25 ? "#3FB950" : "#E6EDF3";
+            ctx.lineWidth = width + 1.4;
+            ctx.strokeStyle = "#1A0E07";
             ctx.stroke();
+
+            // Rich saddle-leather body
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.lineWidth = width;
+            ctx.strokeStyle = ratio < 0.5 ? "#6B3F24" : "#54301B";
+            ctx.stroke();
+
+            // Subtle braided leather highlight on thick upper thong
+            if (i < 10 && i % 2 === 0) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.lineWidth = Math.max(0.8, width * 0.34);
+              ctx.strokeStyle = "#9C6540";
+              ctx.stroke();
+            }
           }
 
-          // Minimalist whip handle grip at cursor tip
+          // Thin supple leather fall (nodes 14..16)
           ctx.beginPath();
-          ctx.arc(pointer.x, pointer.y, 4, 0, Math.PI * 2);
-          ctx.fillStyle = "#0D1117";
-          ctx.fill();
+          ctx.moveTo(nodes[14].x, nodes[14].y);
+          ctx.lineTo(nodes[15].x, nodes[15].y);
+          ctx.lineTo(nodes[16].x, nodes[16].y);
           ctx.lineWidth = 1.5;
-          ctx.strokeStyle = "#E6EDF3";
+          ctx.strokeStyle = "#3A2112";
           ctx.stroke();
+
+          // Frayed cracker tassel at tip (nodes 16..17)
+          const cStart = nodes[16];
+          const cTip = nodes[17];
+          const cdx = cTip.x - cStart.x;
+          const cdy = cTip.y - cStart.y;
+          const cLen = Math.hypot(cdx, cdy) || 1;
+          const pnx = -cdy / cLen;
+          const pny = cdx / cLen;
+
+          ctx.beginPath();
+          ctx.moveTo(cStart.x, cStart.y);
+          ctx.lineTo(cTip.x + pnx * 2.2, cTip.y + pny * 2.2);
+          ctx.moveTo(cStart.x, cStart.y);
+          ctx.lineTo(cTip.x - pnx * 2.2, cTip.y - pny * 2.2);
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = pointer.crackFlash > 0.25 ? "#FDE68A" : "#D6C5B3";
+          ctx.stroke();
+
+          // Draw braided leather bullwhip handle anchored at collar
+          drawBullwhipHandle(pointer.x, pointer.y, pointer.handleAngle);
         }
 
-        // Geometric hit sparks
+        // Expanding sonic crack ring
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const rg = rings[i];
+          ctx.beginPath();
+          ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+          ctx.lineWidth = 1.3;
+          ctx.strokeStyle = `rgba(253, 230, 138, ${rg.life * 0.75})`;
+          ctx.stroke();
+          rg.r += 2.6;
+          rg.life -= 0.09;
+          if (rg.life <= 0) rings.splice(i, 1);
+        }
+
+        // Sharp geometric crack sparks
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
           const nx = s.x + s.vx;
@@ -785,13 +1006,13 @@
           ctx.moveTo(s.x, s.y);
           ctx.lineTo(nx, ny);
           ctx.lineWidth = 1.4;
-          ctx.strokeStyle = `rgba(230, 237, 243, ${s.life})`;
+          ctx.strokeStyle = `rgba(253, 230, 138, ${s.life})`;
           ctx.stroke();
           s.x = nx;
           s.y = ny;
-          s.vx *= 0.92;
-          s.vy *= 0.92;
-          s.life -= 0.08;
+          s.vx *= 0.91;
+          s.vy *= 0.91;
+          s.life -= 0.085;
           if (s.life <= 0) sparks.splice(i, 1);
         }
 
