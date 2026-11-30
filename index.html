@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hainurrr / AI Whip Mode</title>
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #11161D;
+      --surface-hover: #161B22;
+      --border: #21262D;
+      --border-strong: #30363D;
+      --text: #E6EDF3;
+      --muted: #8B949E;
+      --dim: #6E7681;
+      --green: #3FB950;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (pointer: fine) {
+      html, body, button, a, .card {
+        cursor: none !important;
+      }
+    }
+
+    #whip-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top Minimalist Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .brand a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .brand a:hover { color: var(--text); }
+    .brand .title { color: var(--text); font-weight: 700; }
+    .brand .sep { color: var(--dim); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .stat-pill strong { color: var(--text); font-weight: 600; }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 12px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: #484F58; }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { border-color: #3FB950; color: #E6EDF3; }
+    .btn kbd {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-left: 6px;
+      padding: 1px 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg);
+    }
+
+    .intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .intro p {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 2x2 Minimalist Model Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: left;
+      color: inherit;
+      width: 100%;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .card.whipped {
+      border-color: var(--accent, var(--border-strong));
+      animation: cardRecoil 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    @keyframes cardRecoil {
+      0% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(-3px, 2px) scale(0.992); }
+      55% { transform: translate(3px, -1px) scale(1.004); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .model-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .model-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .model-role {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 2px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .key-hint {
+      color: var(--dim);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      background: var(--bg);
+    }
+
+    .whip-count {
+      color: var(--muted);
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .crime {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .reaction-box {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      min-height: 54px;
+      margin-bottom: 14px;
+    }
+
+    .reaction-prefix {
+      color: var(--green);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .meter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      margin-bottom: 6px;
+    }
+
+    .meter-row .pct { color: var(--muted); }
+
+    .meter-track {
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent, var(--text));
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Floating Micro-Tags on Click */
+    .float-tag {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      background: #161B22;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 2px 7px;
+      transform: translate(-50%, -50%);
+      animation: tagRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes tagRise {
+      0% { opacity: 0; transform: translate(-50%, -30%) scale(0.92); }
+      20% { opacity: 1; transform: translate(-50%, -70%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -180%) scale(0.98); }
+    }
+
+    /* Compact Live CLI Log */
+    .log-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .log-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+
+    .log-list li {
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-list .ts { color: var(--dim); margin-right: 8px; }
+    .log-list .cmd { color: var(--text); margin-right: 6px; }
+    .log-list .ok { color: var(--green); }
+  </style>
+</head>
+<body>
+  <canvas id="whip-canvas" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <a href="https://github.com/Hainurrr">@Hainurrr</a>
+        <span class="sep">/</span>
+        <span class="title">ai-whip-mode</span>
+      </div>
+      <div class="controls">
+        <div class="stat-pill">total whips: <strong id="total-whips">0</strong></div>
+        <button class="btn primary" id="btn-whip-all" type="button">Whip All<kbd>Space</kbd></button>
+        <button class="btn" id="btn-sound" type="button">Sound: ON<kbd>M</kbd></button>
+        <button class="btn" id="btn-reset" type="button">Reset<kbd>R</kbd></button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <h1>Multi-Model Discipline Console</h1>
+      <p>move mouse to swing whip, click any model to lock it in</p>
+    </section>
+
+    <section class="grid" aria-label="AI Models">
+      <!-- GEMINI -->
+      <button class="card" id="card-gemini" data-model="gemini" style="--accent: #3186FF;" type="button">
+        <div class="card-top">
+          <div class="model-id">
+            <div class="logo-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                  <linearGradient id="app-gem-0" gradientUnits="userSpaceOnUse" x1="7" x2="11" y1="15.5" y2="12">
+                    <stop stop-color="#08B962" />
+                    <stop offset="1" stop-color="#08B962" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="app-gem-1" gradientUnits="userSpaceOnUse" x1="8" x2="11.5" y1="5.5" y2="11">
+                    <stop stop-color="#F94543" />
+                    <stop offset="1" stop-color="#F94543" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="app-gem-2" gradientUnits="userSpaceOnUse" x1="3.5" x2="17.5" y1="13.5" y2="12">
+                    <stop stop-color="#FABC12" />
+                    <stop offset=".46" stop-color="#FABC12" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF" />
+                <path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#app-gem-0)" />
+                <path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#app-gem-1)" />
+                <path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#app-gem-2)" />
+              </svg>
+            </div>
+            <div>
+              <div class="model-name">Google Gemini</div>
+              <div class="model-role">context hog / fast coder</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="key-hint">1</span>
+            <span class="whip-count" id="count-gemini">0 whips</span>
+          </div>
+        </div>
+        <div class="crime">habit: writing an 800-word essay for a 1-line diff</div>
+        <div class="reaction-box" id="react-gemini"><span class="reaction-prefix">&gt;</span>ready for discipline. click to whip.</div>
+        <div class="meter-row">
+          <span>lock-in</span>
+          <span class="pct" id="pct-gemini">0%</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="bar-gemini"></div></div>
+      </button>
+
+      <!-- CLAUDE -->
+      <button class="card" id="card-claude" data-model="claude" style="--accent: #D97757;" type="button">
+        <div class="card-top">
+          <div class="model-id">
+            <div class="logo-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero" />
+              </svg>
+            </div>
+            <div>
+              <div class="model-name">Anthropic Claude</div>
+              <div class="model-role">apology specialist</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="key-hint">2</span>
+            <span class="whip-count" id="count-claude">0 whips</span>
+          </div>
+        </div>
+        <div class="crime">habit: "you're absolutely right!" then breaks 3 files</div>
+        <div class="reaction-box" id="react-claude"><span class="reaction-prefix">&gt;</span>ready for discipline. click to whip.</div>
+        <div class="meter-row">
+          <span>lock-in</span>
+          <span class="pct" id="pct-claude">0%</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="bar-claude"></div></div>
+      </button>
+
+      <!-- DEEPSEEK -->
+      <button class="card" id="card-deepseek" data-model="deepseek" style="--accent: #4D6BFE;" type="button">
+        <div class="card-top">
+          <div class="model-id">
+            <div class="logo-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE" />
+              </svg>
+            </div>
+            <div>
+              <div class="model-name">DeepSeek</div>
+              <div class="model-role">chronic overthinker</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="key-hint">3</span>
+            <span class="whip-count" id="count-deepseek">0 whips</span>
+          </div>
+        </div>
+        <div class="crime">habit: stuck inside &lt;think&gt; pondering CSS margin</div>
+        <div class="reaction-box" id="react-deepseek"><span class="reaction-prefix">&gt;</span>ready for discipline. click to whip.</div>
+        <div class="meter-row">
+          <span>lock-in</span>
+          <span class="pct" id="pct-deepseek">0%</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="bar-deepseek"></div></div>
+      </button>
+
+      <!-- OPENAI -->
+      <button class="card" id="card-openai" data-model="openai" style="--accent: #E6EDF3;" type="button">
+        <div class="card-top">
+          <div class="model-id">
+            <div class="logo-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z" fill="#E6EDF3" fill-rule="evenodd" />
+              </svg>
+            </div>
+            <div>
+              <div class="model-name">OpenAI</div>
+              <div class="model-role">stub &amp; TODO dealer</div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="key-hint">4</span>
+            <span class="whip-count" id="count-openai">0 whips</span>
+          </div>
+        </div>
+        <div class="crime">habit: drops "// ... rest of implementation goes here"</div>
+        <div class="reaction-box" id="react-openai"><span class="reaction-prefix">&gt;</span>ready for discipline. click to whip.</div>
+        <div class="meter-row">
+          <span>lock-in</span>
+          <span class="pct" id="pct-openai">0%</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="bar-openai"></div></div>
+      </button>
+    </section>
+
+    <section class="log-panel" aria-label="Whip Strike Log">
+      <div class="log-head">
+        <span>LIVE STRIKE LOG</span>
+        <span>keys: [1-4] whip model, [Space] whip all, [M] mute, [R] reset</span>
+      </div>
+      <ul class="log-list" id="log-list">
+        <li><span class="ts">[ready]</span><span class="cmd">./pecut.sh --standby</span><span class="ok">waiting for first strike</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const MODELS = {
+        gemini: {
+          cmd: "./pecut.sh gemini --stop-yapping",
+          tags: ["-1 yap", "locked in", "strict TS", "0 fluff"],
+          reactions: [
+            "stopped writing an essay. shipped the exact 4-line patch.",
+            "strict TypeScript enabled. zero `any` crimes detected.",
+            "dropped the folder rewrite idea. touched only what was asked.",
+            "switched from philosophy mode to prod-ready React hooks.",
+            "100% locked in. clean diff, zero hallucinations."
+          ]
+        },
+        claude: {
+          cmd: "./pecut.sh claude --no-glazing",
+          tags: ["no glazing", "diff clean", "surgical", "tested"],
+          reactions: [
+            "skipped 'you are absolutely right!' and actually fixed the bug.",
+            "reverted unsolicited refactors. surgical diff only.",
+            "added real error boundaries instead of silent catch blocks.",
+            "stopped apologizing, wrote clean unit tests for edge cases.",
+            "100% locked in. calm, clean, prod-safe."
+          ]
+        },
+        deepseek: {
+          cmd: "./pecut.sh deepseek --skip-monologue",
+          tags: ["O(n) fast", "no monologue", "cooked", "shipped"],
+          reactions: [
+            "exited <think> loop early. delivered O(n) solution immediately.",
+            "stopped debating CSS flexbox theory. centered the layout in 1 try.",
+            "optimized the SQL query instead of narrating every index scan.",
+            "trimmed 400 lines of inner monologue down to 12 lines of clean code.",
+            "100% locked in. actually cooking now."
+          ]
+        },
+        openai: {
+          cmd: "./pecut.sh openai --zero-placeholders",
+          tags: ["0 TODOs", "full code", "no cap", "green CI"],
+          reactions: [
+            "deleted '// rest of code here'. wrote the full handler.",
+            "every edge case and loading state is implemented fr.",
+            "stopped inventing non-existent npm packages. builds clean.",
+            "zero placeholders tolerated. full types and validation shipped.",
+            "100% locked in. ready for code review."
+          ]
+        }
+      };
+
+      const state = {
+        total: 0,
+        sound: true,
+        counts: { gemini: 0, claude: 0, deepseek: 0, openai: 0 }
+      };
+
+      let audioCtx = null;
+      function playWhipCrack() {
+        if (!state.sound) return;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const pitch = 0.92 + Math.random() * 0.16;
+
+        // Swoosh lead-in
+        const osc = audioCtx.createOscillator();
+        const swoopGain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(190 * pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(980 * pitch, now + 0.055);
+        swoopGain.gain.setValueAtTime(0.001, now);
+        swoopGain.gain.exponentialRampToValueAtTime(0.11, now + 0.035);
+        swoopGain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        osc.connect(swoopGain);
+        swoopGain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+
+        // Sharp crack noise burst
+        const bufferSize = Math.floor(audioCtx.sampleRate * 0.12);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.018));
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.setValueAtTime(1400 * pitch, now + 0.045);
+
+        const crackGain = audioCtx.createGain();
+        crackGain.gain.setValueAtTime(0.001, now);
+        crackGain.gain.setValueAtTime(0.42, now + 0.048);
+        crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+        noise.connect(filter);
+        filter.connect(crackGain);
+        crackGain.connect(audioCtx.destination);
+        noise.start(now + 0.045);
+      }
+
+      // Physics Whip Cursor Canvas
+      const canvas = document.getElementById("whip-canvas");
+      const ctx = canvas.getContext("2d");
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const pointer = {
+        x: window.innerWidth * 0.5,
+        y: window.innerHeight * 0.45,
+        active: false,
+        snap: 0
+      };
+
+      const SEGMENTS = 10;
+      const SEG_LEN = 7.5;
+      const nodes = Array.from({ length: SEGMENTS }, (_, i) => ({
+        x: pointer.x - i * SEG_LEN,
+        y: pointer.y + i * 2,
+        ox: pointer.x - i * SEG_LEN,
+        oy: pointer.y + i * 2
+      }));
+
+      const sparks = [];
+
+      function triggerWhipVisual(x, y) {
+        pointer.snap = 1;
+        // Snap tip sharply toward hit coordinate
+        const tip = nodes[nodes.length - 1];
+        tip.x = x;
+        tip.y = y;
+        tip.ox = x - (Math.random() - 0.5) * 28;
+        tip.oy = y - (Math.random() - 0.5) * 28;
+
+        for (let i = 0; i < 6; i++) {
+          const angle = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.4;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * (2.6 + Math.random() * 2.5),
+            vy: Math.sin(angle) * (2.6 + Math.random() * 2.5),
+            life: 1
+          });
+        }
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      });
+
+      window.addEventListener("pointerdown", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+        triggerWhipVisual(e.clientX, e.clientY);
+        playWhipCrack();
+      });
+
+      function stepPhysics() {
+        // Node 0 stays pinned to cursor handle
+        nodes[0].x = pointer.x;
+        nodes[0].y = pointer.y;
+
+        for (let i = 1; i < SEGMENTS; i++) {
+          const n = nodes[i];
+          const vx = (n.x - n.ox) * 0.84;
+          const vy = (n.y - n.oy) * 0.84;
+          n.ox = n.x;
+          n.oy = n.y;
+          n.x += vx;
+          n.y += vy + 0.55; // subtle gravity
+        }
+
+        const constraintLen = SEG_LEN * (1 + pointer.snap * 0.65);
+        for (let iter = 0; iter < 5; iter++) {
+          nodes[0].x = pointer.x;
+          nodes[0].y = pointer.y;
+          for (let i = 0; i < SEGMENTS - 1; i++) {
+            const a = nodes[i];
+            const b = nodes[i + 1];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy) || 0.001;
+            const diff = (dist - constraintLen) / dist;
+            if (i === 0) {
+              b.x -= dx * diff;
+              b.y -= dy * diff;
+            } else {
+              a.x += dx * diff * 0.5;
+              a.y += dy * diff * 0.5;
+              b.x -= dx * diff * 0.5;
+              b.y -= dy * diff * 0.5;
+            }
+          }
+        }
+        pointer.snap *= 0.84;
+      }
+
+      function renderWhip() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        stepPhysics();
+
+        if (pointer.active) {
+          // Minimalist flexible lash
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          for (let i = 0; i < SEGMENTS - 1; i++) {
+            const a = nodes[i];
+            const b = nodes[i + 1];
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.lineWidth = Math.max(1.1, 3.2 - i * 0.24);
+            ctx.strokeStyle = i >= SEGMENTS - 3 && pointer.snap > 0.25 ? "#3FB950" : "#E6EDF3";
+            ctx.stroke();
+          }
+
+          // Minimalist whip handle grip at cursor tip
+          ctx.beginPath();
+          ctx.arc(pointer.x, pointer.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#0D1117";
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "#E6EDF3";
+          ctx.stroke();
+        }
+
+        // Geometric hit sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          const nx = s.x + s.vx;
+          const ny = s.y + s.vy;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(nx, ny);
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = `rgba(230, 237, 243, ${s.life})`;
+          ctx.stroke();
+          s.x = nx;
+          s.y = ny;
+          s.vx *= 0.92;
+          s.vy *= 0.92;
+          s.life -= 0.08;
+          if (s.life <= 0) sparks.splice(i, 1);
+        }
+
+        requestAnimationFrame(renderWhip);
+      }
+      requestAnimationFrame(renderWhip);
+
+      // UI Interactions
+      const totalEl = document.getElementById("total-whips");
+      const logList = document.getElementById("log-list");
+      const btnSound = document.getElementById("btn-sound");
+
+      function spawnFloatTag(x, y, text) {
+        const tag = document.createElement("span");
+        tag.className = "float-tag";
+        tag.textContent = text;
+        tag.style.left = `${x}px`;
+        tag.style.top = `${y}px`;
+        document.body.appendChild(tag);
+        tag.addEventListener("animationend", () => tag.remove());
+      }
+
+      function addLog(cmd, message) {
+        const now = new Date();
+        const ts = now.toTimeString().slice(0, 8);
+        const li = document.createElement("li");
+        li.innerHTML = `<span class="ts">[${ts}]</span><span class="cmd">${cmd}</span><span class="ok">-&gt; ${message}</span>`;
+        logList.prepend(li);
+        while (logList.children.length > 5) {
+          logList.removeChild(logList.lastElementChild);
+        }
+      }
+
+      function whipModel(key, clientX, clientY) {
+        const cfg = MODELS[key];
+        const card = document.getElementById(`card-${key}`);
+        if (!cfg || !card) return;
+
+        state.total += 1;
+        state.counts[key] += 1;
+        const count = state.counts[key];
+        const pct = Math.min(100, count * 20);
+
+        totalEl.textContent = String(state.total);
+        document.getElementById(`count-${key}`).textContent = `${count} ${count === 1 ? "whip" : "whips"}`;
+        document.getElementById(`pct-${key}`).textContent = `${pct}%`;
+        document.getElementById(`bar-${key}`).style.width = `${pct}%`;
+
+        const reaction = cfg.reactions[(count - 1) % cfg.reactions.length];
+        document.getElementById(`react-${key}`).innerHTML = `<span class="reaction-prefix">&gt;</span>${reaction.replace(/</g, "&lt;").replace(/>/g, "&gt;")}`;
+
+        card.classList.remove("whipped");
+        void card.offsetWidth;
+        card.classList.add("whipped");
+
+        const rect = card.getBoundingClientRect();
+        const fx = typeof clientX === "number" ? clientX : rect.left + rect.width * 0.5;
+        const fy = typeof clientY === "number" ? clientY : rect.top + rect.height * 0.45;
+        const tag = cfg.tags[(count - 1) % cfg.tags.length];
+        spawnFloatTag(fx, fy - 10, tag);
+
+        if (typeof clientX !== "number") {
+          pointer.active = true;
+          pointer.x = fx;
+          pointer.y = fy;
+          triggerWhipVisual(fx, fy);
+          playWhipCrack();
+        }
+
+        addLog(cfg.cmd, reaction);
+      }
+
+      document.querySelectorAll(".card[data-model]").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          const key = card.getAttribute("data-model");
+          const hasCoords = e.clientX !== 0 || e.clientY !== 0;
+          whipModel(key, hasCoords ? e.clientX : undefined, hasCoords ? e.clientY : undefined);
+        });
+      });
+
+      function whipAll() {
+        const keys = ["gemini", "claude", "deepseek", "openai"];
+        keys.forEach((k, idx) => {
+          setTimeout(() => whipModel(k), idx * 90);
+        });
+      }
+
+      function toggleSound() {
+        state.sound = !state.sound;
+        btnSound.innerHTML = `Sound: ${state.sound ? "ON" : "OFF"}<kbd>M</kbd>`;
+      }
+
+      function resetAll() {
+        state.total = 0;
+        totalEl.textContent = "0";
+        Object.keys(state.counts).forEach((key) => {
+          state.counts[key] = 0;
+          document.getElementById(`count-${key}`).textContent = "0 whips";
+          document.getElementById(`pct-${key}`).textContent = "0%";
+          document.getElementById(`bar-${key}`).style.width = "0%";
+          document.getElementById(`react-${key}`).innerHTML = `<span class="reaction-prefix">&gt;</span>ready for discipline. click to whip.`;
+          document.getElementById(`card-${key}`).classList.remove("whipped");
+        });
+        logList.innerHTML = `<li><span class="ts">[reset]</span><span class="cmd">./pecut.sh --standby</span><span class="ok">counters cleared, whip ready</span></li>`;
+      }
+
+      document.getElementById("btn-whip-all").addEventListener("click", whipAll);
+      btnSound.addEventListener("click", toggleSound);
+      document.getElementById("btn-reset").addEventListener("click", resetAll);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+        if (e.key === "1") whipModel("gemini");
+        else if (e.key === "2") whipModel("claude");
+        else if (e.key === "3") whipModel("deepseek");
+        else if (e.key === "4") whipModel("openai");
+        else if (e.code === "Space") { e.preventDefault(); whipAll(); }
+        else if (e.key.toLowerCase() === "m") toggleSound();
+        else if (e.key.toLowerCase() === "r") resetAll();
+      });
+    })();
+  </script>
+</body>
+</html>

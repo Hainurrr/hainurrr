@@ -1,321 +1,355 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Vibe-Driven Development Animated Pipeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Interlocking Dev Lifecycle">
   <defs>
     <clipPath id="pipeClip">
-      <rect x="0" y="0" width="1200" height="280" rx="18" ry="18" />
+      <rect x="0" y="0" width="1200" height="480" rx="12" ry="12" />
+    </clipPath>
+    <clipPath id="phoneClip">
+      <rect x="0" y="0" width="132" height="214" rx="10" ry="10" />
     </clipPath>
 
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B0F17" />
-      <stop offset="55%" stop-color="#0D1117" />
-      <stop offset="100%" stop-color="#080C12" />
-    </linearGradient>
-
-    <pattern id="dotGrid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#30363D" fill-opacity="0.52" />
-    </pattern>
-
-    <radialGradient id="glowCyan" cx="18%" cy="32%" r="45%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="glowLime" cx="84%" cy="68%" r="46%">
-      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
-    </radialGradient>
-
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.48" />
-      <stop offset="50%" stop-color="#30363D" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#4ADE80" stop-opacity="0.48" />
-    </linearGradient>
-
-    <linearGradient id="shipAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FACC15" />
-      <stop offset="100%" stop-color="#4ADE80" />
-    </linearGradient>
-
-    <filter id="cardGlow" x="-12%" y="-15%" width="124%" height="130%">
-      <feGaussianBlur stdDeviation="3.5" result="b" />
-      <feMerge>
-        <feMergeNode in="b" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-
     <style>
-      .status-dot { transform-origin: 0px 0px; animation: pulseDot 1.8s ease-in-out infinite; }
-      .glow-1 { animation: stepGlow1 12s ease-in-out infinite; }
-      .glow-2 { animation: stepGlow2 12s ease-in-out infinite; }
-      .glow-3 { animation: stepGlow3 12s ease-in-out infinite; }
-      .glow-4 { animation: stepGlow4 12s ease-in-out infinite; }
+      .st-active { animation: stActive 20s linear infinite; }
+      .st-limit { animation: stLimit 20s linear infinite; }
 
-      .tab-key { animation: tabPress 12s ease-in-out infinite; }
-      .alert-badge { animation: alertPulse 12s ease-in-out infinite; }
-      .ship-badge { animation: shipPulse 12s ease-in-out infinite; }
+      .ring-stage { animation: ringSlide 20s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .ring-dim { animation: ringDim 20s ease-in-out infinite; }
+      .token-arc { animation: drainArc 20s linear infinite; }
+      .token-bar { transform-origin: 0px 0px; animation: drainBar 20s linear infinite; }
 
-      .dash-fwd { stroke-dasharray: 6 6; animation: marchFwd 1.2s linear infinite; }
-      .dash-rev { stroke-dasharray: 6 6; animation: marchRev 1.6s linear infinite; }
+      .hub-active { animation: hubActive 20s linear infinite; }
+      .hub-c0 { animation: hubC0 20s linear infinite; }
 
-      .sig-1 { animation: sigTravel1 12s linear infinite; }
-      .sig-2 { animation: sigTravel2 12s linear infinite; }
-      .sig-3 { animation: sigTravel3 12s linear infinite; }
+      .panel-twist { animation: panelTwist 20s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
-      @keyframes pulseDot {
-        0%, 100% { opacity: 0.45; transform: scale(0.85); }
-        50% { opacity: 1; transform: scale(1.15); }
+      .feed-swipe { animation: swipeFeed 5.4s ease-in-out infinite; }
+      .finger-cue { animation: swipeCue 1.8s ease-in-out infinite; }
+
+      .seg-active-0 { animation: segAnim0 20s ease-in-out infinite; }
+      .seg-active-1 { animation: segAnim1 20s ease-in-out infinite; }
+      .seg-active-2 { animation: segAnim2 20s ease-in-out infinite; }
+      .seg-active-3 { animation: segAnim3 20s ease-in-out infinite; }
+      .seg-active-4 { animation: segAnim4 20s ease-in-out infinite; }
+
+      @keyframes stActive {
+        0%, 63% { opacity: 1; }
+        65%, 96% { opacity: 0; }
+        98%, 100% { opacity: 1; }
       }
-
-      @keyframes stepGlow1 {
-        0%, 4% { opacity: 0.12; }
-        8%, 22% { opacity: 1; }
-        28%, 100% { opacity: 0.12; }
-      }
-      @keyframes stepGlow2 {
-        0%, 24% { opacity: 0.12; }
-        28%, 47% { opacity: 1; }
-        53%, 100% { opacity: 0.12; }
-      }
-      @keyframes stepGlow3 {
-        0%, 49% { opacity: 0.12; }
-        53%, 72% { opacity: 1; }
-        78%, 100% { opacity: 0.12; }
-      }
-      @keyframes stepGlow4 {
-        0%, 74% { opacity: 0.12; }
-        78%, 95% { opacity: 1; }
-        99%, 100% { opacity: 0.12; }
+      @keyframes stLimit {
+        0%, 63% { opacity: 0; }
+        65%, 96% { opacity: 1; }
+        98%, 100% { opacity: 0; }
       }
 
-      @keyframes tabPress {
-        0%, 26% { transform: translateY(0px); }
-        30%, 33% { transform: translateY(2.5px); }
-        36%, 39% { transform: translateY(0px); }
-        41%, 44% { transform: translateY(2.5px); }
-        47%, 100% { transform: translateY(0px); }
+      @keyframes ringSlide {
+        0%, 63% { transform: translateX(0px) scale(1); }
+        67%, 95% { transform: translateX(-330px) scale(0.84); }
+        99%, 100% { transform: translateX(0px) scale(1); }
       }
 
-      @keyframes alertPulse {
-        0%, 49% { opacity: 0.55; transform: scale(1); }
-        56%, 68% { opacity: 1; transform: scale(1.08); }
-        76%, 100% { opacity: 0.55; transform: scale(1); }
+      @keyframes ringDim {
+        0%, 63% { opacity: 1; }
+        66%, 95% { opacity: 0.34; }
+        98%, 100% { opacity: 1; }
       }
 
-      @keyframes shipPulse {
-        0%, 74% { opacity: 0.55; transform: scale(1); }
-        80%, 94% { opacity: 1; transform: scale(1.08); }
-        100% { opacity: 0.55; transform: scale(1); }
+      /* r=82 -> C = 515.2 */
+      @keyframes drainArc {
+        0% { stroke-dashoffset: 0; stroke: #3FB950; }
+        32% { stroke-dashoffset: 257.6; stroke: #3FB950; }
+        48% { stroke-dashoffset: 386.4; stroke: #D29922; }
+        64% { stroke-dashoffset: 515.2; stroke: #F85149; }
+        96% { stroke-dashoffset: 515.2; stroke: #F85149; }
+        100% { stroke-dashoffset: 0; stroke: #3FB950; }
       }
 
-      @keyframes marchFwd {
-        from { stroke-dashoffset: 24; }
-        to { stroke-dashoffset: 0; }
-      }
-      @keyframes marchRev {
-        from { stroke-dashoffset: 0; }
-        to { stroke-dashoffset: 24; }
+      @keyframes drainBar {
+        0% { transform: scaleX(1); fill: #3FB950; }
+        32% { transform: scaleX(0.5); fill: #3FB950; }
+        48% { transform: scaleX(0.25); fill: #D29922; }
+        64%, 96% { transform: scaleX(0); fill: #F85149; }
+        100% { transform: scaleX(1); fill: #3FB950; }
       }
 
-      @keyframes sigTravel1 {
-        0%, 20% { opacity: 0; transform: translateX(0px); }
-        22% { opacity: 1; transform: translateX(0px); }
-        28% { opacity: 1; transform: translateX(35px); }
-        30%, 100% { opacity: 0; transform: translateX(35px); }
+      @keyframes hubActive {
+        0%, 63% { opacity: 1; }
+        65%, 97% { opacity: 0; }
+        99%, 100% { opacity: 1; }
       }
-      @keyframes sigTravel2 {
-        0%, 45% { opacity: 0; transform: translateX(0px); }
-        47% { opacity: 1; transform: translateX(0px); }
-        53% { opacity: 1; transform: translateX(35px); }
-        55%, 100% { opacity: 0; transform: translateX(35px); }
+      @keyframes hubC0 {
+        0%, 63% { opacity: 0; }
+        65%, 96% { opacity: 1; }
+        98%, 100% { opacity: 0; }
       }
-      @keyframes sigTravel3 {
-        0%, 70% { opacity: 0; transform: translateX(0px); }
-        72% { opacity: 1; transform: translateX(0px); }
-        78% { opacity: 1; transform: translateX(35px); }
-        80%, 100% { opacity: 0; transform: translateX(35px); }
+
+      @keyframes panelTwist {
+        0%, 64% { opacity: 0; transform: translateX(18px); }
+        68%, 95% { opacity: 1; transform: translateX(0px); }
+        98%, 100% { opacity: 0; transform: translateX(18px); }
+      }
+
+      @keyframes swipeFeed {
+        0%, 18% { transform: translateY(0px); }
+        33%, 51% { transform: translateY(-128px); }
+        66%, 84% { transform: translateY(-256px); }
+        100% { transform: translateY(-384px); }
+      }
+
+      @keyframes swipeCue {
+        0% { transform: translateY(14px); opacity: 0; }
+        35% { opacity: 0.7; }
+        80% { transform: translateY(-28px); opacity: 0; }
+        100% { transform: translateY(-28px); opacity: 0; }
+      }
+
+      @keyframes segAnim0 {
+        0%, 6.0% { opacity: 1; }
+        7.2%, 31.2% { opacity: 0; }
+        32.0%, 38.0% { opacity: 1; }
+        39.2%, 98% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      @keyframes segAnim1 {
+        0%, 5.6% { opacity: 0; }
+        6.4%, 12.4% { opacity: 1; }
+        13.6%, 37.6% { opacity: 0; }
+        38.4%, 44.4% { opacity: 1; }
+        45.6%, 100% { opacity: 0; }
+      }
+      @keyframes segAnim2 {
+        0%, 12.0% { opacity: 0; }
+        12.8%, 18.8% { opacity: 1; }
+        20.0%, 44.0% { opacity: 0; }
+        44.8%, 50.8% { opacity: 1; }
+        52.0%, 100% { opacity: 0; }
+      }
+      @keyframes segAnim3 {
+        0%, 18.4% { opacity: 0; }
+        19.2%, 25.2% { opacity: 1; }
+        26.4%, 50.4% { opacity: 0; }
+        51.2%, 57.2% { opacity: 1; }
+        58.4%, 100% { opacity: 0; }
+      }
+      @keyframes segAnim4 {
+        0%, 24.8% { opacity: 0; }
+        25.6%, 31.6% { opacity: 1; }
+        32.8%, 56.8% { opacity: 0; }
+        57.6%, 63.6% { opacity: 1; }
+        64.8%, 100% { opacity: 0; }
       }
     </style>
   </defs>
 
   <g clip-path="url(#pipeClip)">
-    <!-- Background & Ambient Glows -->
-    <rect x="0" y="0" width="1200" height="280" fill="url(#bgGrad)" />
-    <rect x="0" y="0" width="1200" height="280" fill="url(#dotGrid)" />
-    <rect x="0" y="0" width="1200" height="280" fill="url(#glowCyan)" />
-    <rect x="0" y="0" width="1200" height="280" fill="url(#glowLime)" />
+    <rect x="0" y="0" width="1200" height="480" fill="#0D1117" />
 
-    <!-- Top IDE Window Bar -->
-    <rect x="0" y="0" width="1200" height="38" fill="#161B22" />
-    <line x1="0" y1="38" x2="1200" y2="38" stroke="#30363D" stroke-width="1" />
-    <circle cx="26" cy="19" r="5.5" fill="#FF5F56" />
-    <circle cx="46" cy="19" r="5.5" fill="#FFBD2E" />
-    <circle cx="66" cy="19" r="5.5" fill="#27C93F" />
-
-    <text
-      x="600"
-      y="23"
-      text-anchor="middle"
-      fill="#8B949E"
-      font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-      font-size="12"
-      font-weight="600"
-      letter-spacing="0.6"
-    >
-      PIPELINE // VIBE-DRIVEN DEVELOPMENT (VDD)
+    <!-- Top Header Bar (y=0..42) -->
+    <line x1="0" y1="42" x2="1200" y2="42" stroke="#21262D" stroke-width="1" />
+    <text x="24" y="25.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">
+      <tspan fill="#E6EDF3" font-weight="700" letter-spacing="0.4">WORKFLOW</tspan>
+      <tspan fill="#6E7681"> / dev lifecycle</tspan>
     </text>
 
-    <!-- Status Pill -->
-    <rect x="984" y="8" width="192" height="22" rx="11" fill="#0F1F18" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1" />
-    <g transform="translate(999, 19)">
-      <circle class="status-dot" cx="0" cy="0" r="3.5" fill="#4ADE80" />
+    <g class="st-active">
+      <text x="902" y="25.5" text-anchor="end" fill="#6E7681" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">tokens</text>
+      <rect x="910" y="19.5" width="112" height="4" rx="2" fill="#21262D" />
+      <g transform="translate(910, 19.5)">
+        <rect class="token-bar" x="0" y="0" width="112" height="4" rx="2" fill="#3FB950" />
+      </g>
+      <circle cx="1046" cy="21.5" r="3.5" fill="#3FB950" />
+      <text x="1176" y="25.5" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">
+        status: locked in
+      </text>
     </g>
-    <text
-      x="1010"
-      y="22.5"
-      fill="#86EFAC"
-      font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-      font-size="10.5"
-      font-weight="700"
-    >
-      BUILD: SOMEHOW PASSING
-    </text>
-
-    <!-- Connectors Between Cards -->
-    <!-- 1 -> 2 (x: 282..323, y: 124) -->
-    <line class="dash-fwd" x1="284" y1="124" x2="314" y2="124" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="1.8" />
-    <polygon points="313,119 321,124 313,129" fill="#22D3EE" />
-    <g transform="translate(284, 124)">
-      <circle class="sig-1" cx="0" cy="0" r="3.5" fill="#67E8F9" filter="url(#cardGlow)" />
+    <g class="st-limit">
+      <circle cx="1038" cy="21.5" r="3.5" fill="#F85149" />
+      <text x="1176" y="25.5" text-anchor="end" fill="#F85149" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+        status: 429 cooldown
+      </text>
     </g>
 
-    <!-- 2 -> 3 (x: 579..620, y: 124) -->
-    <line class="dash-fwd" x1="581" y1="124" x2="611" y2="124" stroke="#4ADE80" stroke-opacity="0.7" stroke-width="1.8" />
-    <polygon points="610,119 618,124 610,129" fill="#4ADE80" />
-    <g transform="translate(581, 124)">
-      <circle class="sig-2" cx="0" cy="0" r="3.5" fill="#86EFAC" filter="url(#cardGlow)" />
-    </g>
+    <!-- ENLARGED CENTERED RING STAGE (cx=600, cy=262 -> glides left on twist) -->
+    <g transform="translate(600, 262)">
+      <g class="ring-stage" style="transform-origin: 0px 0px;">
+        <g class="ring-dim">
+          <!-- Wedge 0: Prompt -->
+          <path d="M 8.04 -191.83 A 192 192 0 0 1 179.96 -66.93 L 143.79 -18.68 L 91.85 -34.16 A 98 98 0 0 0 4.10 -97.91 L 38.51 -139.79 Z" fill="#131922" stroke="#26303D" stroke-width="1.3" />
+          <path class="seg-active-0" d="M 8.04 -191.83 A 192 192 0 0 1 179.96 -66.93 L 143.79 -18.68 L 91.85 -34.16 A 98 98 0 0 0 4.10 -97.91 L 38.51 -139.79 Z" fill="#13261D" stroke="#3FB950" stroke-width="1.6" />
+          <g transform="translate(94.2, -110.3)" color="#C9D1D9">
+            <g transform="translate(0, -11) scale(1.25)"><rect x="-9" y="-7" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.45" /><path d="M -5 -2 L -1.5 0.5 L -5 3 M 1 3 L 5 3" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" /></g>
+            <text x="0" y="20" text-anchor="middle" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Prompt</text>
+          </g>
+          <!-- Wedge 1: TAB -->
+          <path d="M 184.93 -51.63 A 192 192 0 0 1 119.26 150.47 L 62.20 130.98 L 60.87 76.80 A 98 98 0 0 0 94.39 -26.35 L 144.85 -6.58 Z" fill="#131922" stroke="#26303D" stroke-width="1.3" />
+          <path class="seg-active-1" d="M 184.93 -51.63 A 192 192 0 0 1 119.26 150.47 L 62.20 130.98 L 60.87 76.80 A 98 98 0 0 0 94.39 -26.35 L 144.85 -6.58 Z" fill="#13261D" stroke="#3FB950" stroke-width="1.6" />
+          <g transform="translate(134.0, 55.5)" color="#C9D1D9">
+            <g transform="translate(0, -11) scale(1.25)"><path d="M 1 -9 L -6 1 L 0 1 L -1 9 L 6 -1 L 0 -1 Z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" /></g>
+            <text x="0" y="20" text-anchor="middle" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">TAB</text>
+          </g>
+          <!-- Wedge 2: Whip -->
+          <path d="M 106.25 159.92 A 192 192 0 0 1 -106.25 159.92 L -105.35 99.63 L -54.23 81.63 A 98 98 0 0 0 54.23 81.63 L 51.02 135.73 Z" fill="#131922" stroke="#26303D" stroke-width="1.3" />
+          <path class="seg-active-2" d="M 106.25 159.92 A 192 192 0 0 1 -106.25 159.92 L -105.35 99.63 L -54.23 81.63 A 98 98 0 0 0 54.23 81.63 L 51.02 135.73 Z" fill="#13261D" stroke="#3FB950" stroke-width="1.6" />
+          <g transform="translate(-11.4, 144.6)" color="#C9D1D9">
+            <g transform="translate(0, -11) scale(1.25)"><circle cx="0" cy="0" r="7.5" fill="none" stroke="currentColor" stroke-width="1.45" /><path d="M 0 -10 L 0 -5 M 0 5 L 0 10 M -10 0 L -5 0 M 5 0 L 10 0" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" /></g>
+            <text x="0" y="20" text-anchor="middle" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Whip</text>
+          </g>
+          <!-- Wedge 3: Review -->
+          <path d="M -119.26 150.47 A 192 192 0 0 1 -184.93 -51.63 L -127.31 -69.41 L -94.39 -26.35 A 98 98 0 0 0 -60.87 76.80 L -113.32 90.46 Z" fill="#131922" stroke="#26303D" stroke-width="1.3" />
+          <path class="seg-active-3" d="M -119.26 150.47 A 192 192 0 0 1 -184.93 -51.63 L -127.31 -69.41 L -94.39 -26.35 A 98 98 0 0 0 -60.87 76.80 L -113.32 90.46 Z" fill="#13261D" stroke="#3FB950" stroke-width="1.6" />
+          <g transform="translate(-141.0, 33.8)" color="#C9D1D9">
+            <g transform="translate(0, -11) scale(1.25)"><rect x="-7.5" y="-8" width="15" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.45" /><path d="M -4 -1 L -1.5 1.5 L 4 -3.5 M -4 4.5 L 4 4.5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" /></g>
+            <text x="0" y="20" text-anchor="middle" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Review</text>
+          </g>
+          <!-- Wedge 4: Ship -->
+          <path d="M -179.96 -66.93 A 192 192 0 0 1 -8.04 -191.83 L 26.67 -142.53 L -4.10 -97.91 A 98 98 0 0 0 -91.85 -34.16 L -121.05 -79.82 Z" fill="#131922" stroke="#26303D" stroke-width="1.3" />
+          <path class="seg-active-4" d="M -179.96 -66.93 A 192 192 0 0 1 -8.04 -191.83 L 26.67 -142.53 L -4.10 -97.91 A 98 98 0 0 0 -91.85 -34.16 L -121.05 -79.82 Z" fill="#13261D" stroke="#3FB950" stroke-width="1.6" />
+          <g transform="translate(-75.8, -123.6)" color="#C9D1D9">
+            <g transform="translate(0, -11) scale(1.25)"><path d="M -5.5 6.5 H 5.5 A 4 4 0 0 0 6 -1.5 A 5.5 5.5 0 0 0 -4.5 -3 A 3.8 3.8 0 0 0 -5.5 6.5 Z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" /><path d="M 0 3.5 L 0 -2 M -2.5 0.5 L 0 -2 L 2.5 0.5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" /></g>
+            <text x="0" y="20" text-anchor="middle" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Ship</text>
+          </g>
+        </g>
 
-    <!-- 3 -> 4 (x: 876..917, y: 124) -->
-    <line class="dash-fwd" x1="878" y1="124" x2="908" y2="124" stroke="#F472B6" stroke-opacity="0.7" stroke-width="1.8" />
-    <polygon points="907,119 915,124 907,129" fill="#FACC15" />
-    <g transform="translate(878, 124)">
-      <circle class="sig-3" cx="0" cy="0" r="3.5" fill="#F9A8D4" filter="url(#cardGlow)" />
-    </g>
+        <!-- Center Hub Circle (r=82) -->
+        <circle cx="0" cy="0" r="82" fill="#11161D" stroke="#21262D" stroke-width="1.5" />
+        <g transform="rotate(-90)">
+          <circle
+            class="token-arc"
+            cx="0"
+            cy="0"
+            r="82"
+            fill="none"
+            stroke="#3FB950"
+            stroke-width="2.5"
+            stroke-dasharray="515.2"
+            stroke-linecap="round"
+          />
+        </g>
 
-    <!-- Comedy Retry Loop Arc (Card 3 bottom 748,192 -> Card 2 bottom 451,192) -->
-    <path class="dash-rev" d="M 748 192 Q 600 226 455 194" fill="none" stroke="#F472B6" stroke-opacity="0.6" stroke-width="1.5" />
-    <polygon points="451,192 459,191 456,199" fill="#F472B6" />
-    <rect x="506" y="199" width="188" height="22" rx="11" fill="#16111A" stroke="#F472B6" stroke-opacity="0.45" stroke-width="1" />
-    <text
-      x="600"
-      y="213.5"
-      text-anchor="middle"
-      fill="#F9A8D4"
-      font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-      font-size="10.5"
-      font-weight="600"
-    >
-      retry loop: "fix pls" (x4)
-    </text>
-
-    <!-- CARD 1: 01 PROMPT -->
-    <g transform="translate(26, 56)">
-      <rect x="0" y="0" width="256" height="136" rx="12" fill="#090D13" stroke="#30363D" stroke-width="1.2" />
-      <rect class="glow-1" x="0" y="0" width="256" height="136" rx="12" fill="none" stroke="#22D3EE" stroke-width="1.8" filter="url(#cardGlow)" />
-      <rect x="16" y="16" width="96" height="22" rx="6" fill="#0E222B" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1" />
-      <text x="64" y="30.5" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">01 · PROMPT</text>
-
-      <rect x="206" y="16" width="34" height="22" rx="6" fill="#131924" stroke="#22D3EE" stroke-opacity="0.4" stroke-width="1" />
-      <text x="223" y="30.5" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">&gt;_</text>
-
-      <text x="16" y="64" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700">Wildly unrealistic prompt</text>
-      <rect x="16" y="76" width="224" height="26" rx="6" fill="#06090F" stroke="#21262D" stroke-width="1" />
-      <text x="24" y="93" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">"make it cool, zero bugs"</text>
-
-      <text x="16" y="121" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">docs read: 0 pages</text>
-    </g>
-
-    <!-- CARD 2: 02 TAB SPAM -->
-    <g transform="translate(323, 56)">
-      <rect x="0" y="0" width="256" height="136" rx="12" fill="#090D13" stroke="#30363D" stroke-width="1.2" />
-      <rect class="glow-2" x="0" y="0" width="256" height="136" rx="12" fill="none" stroke="#4ADE80" stroke-width="1.8" filter="url(#cardGlow)" />
-      <rect x="16" y="16" width="110" height="22" rx="6" fill="#0F2419" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1" />
-      <text x="71" y="30.5" text-anchor="middle" fill="#86EFAC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">02 · TAB SPAM</text>
-
-      <g transform="translate(194, 16)">
-        <g class="tab-key">
-          <rect x="0" y="0" width="46" height="22" rx="6" fill="#132A1F" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1" />
-          <text x="23" y="14.5" text-anchor="middle" fill="#86EFAC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">[TAB]</text>
+        <g text-anchor="middle">
+          <g class="hub-active">
+            <text x="0" y="-4" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" letter-spacing="0.5">VIBE DEV</text>
+            <text x="0" y="16" fill="#8B949E" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500">LIFECYCLE</text>
+          </g>
+          <g class="hub-c0">
+            <text x="0" y="0" fill="#F85149" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700">429</text>
+            <text x="0" y="22" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">0 TOKENS</text>
+          </g>
         </g>
       </g>
-
-      <text x="16" y="64" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700">Smash TAB -&gt; Accept All</text>
-      <rect x="16" y="76" width="224" height="26" rx="6" fill="#06090F" stroke="#21262D" stroke-width="1" />
-      <text x="24" y="93" fill="#86EFAC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">+1,420 -890 (0 reviewed)</text>
-
-      <text x="16" y="121" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">reading diffs is for cowards</text>
     </g>
 
-    <!-- CARD 3: 03 19 TS ERRORS -->
-    <g transform="translate(620, 56)">
-      <rect x="0" y="0" width="256" height="136" rx="12" fill="#090D13" stroke="#30363D" stroke-width="1.2" />
-      <rect class="glow-3" x="0" y="0" width="256" height="136" rx="12" fill="none" stroke="#F472B6" stroke-width="1.8" filter="url(#cardGlow)" />
-      <rect x="16" y="16" width="134" height="22" rx="6" fill="#261420" stroke="#F472B6" stroke-opacity="0.45" stroke-width="1" />
-      <text x="83" y="30.5" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">03 · 19 TS ERRORS</text>
+    <!-- POST-COOLDOWN TWIST PANEL (hidden 0..64%, reveals 68..95%) -->
+    <g class="panel-twist">
+      <line x1="470" y1="42" x2="470" y2="480" stroke="#21262D" stroke-width="1" />
 
-      <g transform="translate(223, 27)">
-        <g class="alert-badge" style="transform-origin: 0px 0px;">
-          <rect x="-17" y="-11" width="34" height="22" rx="6" fill="#2A1520" stroke="#F472B6" stroke-opacity="0.6" stroke-width="1" />
-          <text x="0" y="3.5" text-anchor="middle" fill="#F472B6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">[!]</text>
-        </g>
+      <circle cx="513" cy="128.5" r="3.5" fill="#F85149" />
+      <text x="525" y="132" fill="#F85149" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.5">
+        HTTP 429 // QUOTA EXHAUSTED
+      </text>
+
+      <text x="508" y="172" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="700" letter-spacing="-0.3">
+        0 tokens left. We're cooked.
+      </text>
+      <text x="508" y="202" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+        context window officially fried.
+      </text>
+      <text x="508" y="224" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+        taking a "quick 5 min" phone break...
+      </text>
+
+      <!-- Recessed Status Block -->
+      <rect x="508" y="252" width="424" height="144" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1" />
+      <g transform="translate(528, 284)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">
+        <text x="0" y="0" fill="#6E7681">quota      :</text>
+        <text x="96" y="0" fill="#E6EDF3" font-weight="600">0% remaining (diffs clean)</text>
+
+        <text x="0" y="28" fill="#6E7681">current_op :</text>
+        <text x="96" y="28" fill="#D29922" font-weight="600">infinite vertical swipe</text>
+
+        <text x="0" y="56" fill="#6E7681">break_time :</text>
+        <text x="96" y="56" fill="#8B949E">5m planned (2h 14m elapsed)</text>
+
+        <text x="0" y="84" fill="#6E7681">next_build :</text>
+        <text x="96" y="84" fill="#6E7681">when quota resets (allegedly)</text>
       </g>
 
-      <text x="16" y="64" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700">Paste red wall into chat</text>
-      <rect x="16" y="76" width="224" height="26" rx="6" fill="#06090F" stroke="#21262D" stroke-width="1" />
-      <text x="24" y="93" fill="#F9A8D4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">&gt; "fix pls, don't break it"</text>
+      <!-- Wireframe Smartphone Illustration (x=978, y=130, w=156, h=266) -->
+      <g transform="translate(978, 130)">
+        <rect x="0" y="0" width="156" height="266" rx="22" fill="#0D1117" stroke="#30363D" stroke-width="1.5" />
+        <rect x="57" y="13" width="42" height="4" rx="2" fill="#21262D" />
+        <rect x="53" y="252" width="50" height="3" rx="1.5" fill="#30363D" />
 
-      <text x="16" y="121" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">ai: "you're absolutely right!"</text>
-    </g>
-
-    <!-- CARD 4: 04 SHIP IT -->
-    <g transform="translate(917, 56)">
-      <rect x="0" y="0" width="256" height="136" rx="12" fill="#090D13" stroke="#30363D" stroke-width="1.2" />
-      <rect class="glow-4" x="0" y="0" width="256" height="136" rx="12" fill="none" stroke="url(#shipAccent)" stroke-width="1.8" filter="url(#cardGlow)" />
-      <rect x="16" y="16" width="106" height="22" rx="6" fill="#24200F" stroke="#FACC15" stroke-opacity="0.45" stroke-width="1" />
-      <text x="69" y="30.5" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">04 · SHIP IT</text>
-
-      <g transform="translate(223, 27)">
-        <g class="ship-badge" style="transform-origin: 0px 0px;">
-          <rect x="-17" y="-11" width="34" height="22" rx="6" fill="#132A1F" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="1" />
-          <text x="0" y="3.5" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">[✓]</text>
+        <!-- Phone Screen Viewport (x=12, y=28, w=132, h=214) -->
+        <g transform="translate(12, 28)">
+          <rect x="0" y="0" width="132" height="214" rx="10" fill="#090D13" stroke="#21262D" stroke-width="1" />
+          <g clip-path="url(#phoneClip)">
+            <g transform="translate(9, 8)">
+              <g class="feed-swipe">
+              <g transform="translate(0, 0)">
+                <rect x="0" y="0" width="114" height="118" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1" />
+                <polygon points="52,48 52,62 64,55" fill="none" stroke="#484F58" stroke-width="1.4" stroke-linejoin="round" />
+                <circle cx="102" cy="58" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="70" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="82" r="2.2" fill="#30363D" />
+                <rect x="10" y="92" width="58" height="4" rx="2" fill="#21262D" />
+                <rect x="10" y="100" width="38" height="4" rx="2" fill="#1B212A" />
+              </g>
+              <g transform="translate(0, 128)">
+                <rect x="0" y="0" width="114" height="118" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1" />
+                <polygon points="52,48 52,62 64,55" fill="none" stroke="#484F58" stroke-width="1.4" stroke-linejoin="round" />
+                <circle cx="102" cy="58" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="70" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="82" r="2.2" fill="#30363D" />
+                <rect x="10" y="92" width="58" height="4" rx="2" fill="#21262D" />
+                <rect x="10" y="100" width="38" height="4" rx="2" fill="#1B212A" />
+              </g>
+              <g transform="translate(0, 256)">
+                <rect x="0" y="0" width="114" height="118" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1" />
+                <polygon points="52,48 52,62 64,55" fill="none" stroke="#484F58" stroke-width="1.4" stroke-linejoin="round" />
+                <circle cx="102" cy="58" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="70" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="82" r="2.2" fill="#30363D" />
+                <rect x="10" y="92" width="58" height="4" rx="2" fill="#21262D" />
+                <rect x="10" y="100" width="38" height="4" rx="2" fill="#1B212A" />
+              </g>
+              <g transform="translate(0, 384)">
+                <rect x="0" y="0" width="114" height="118" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1" />
+                <polygon points="52,48 52,62 64,55" fill="none" stroke="#484F58" stroke-width="1.4" stroke-linejoin="round" />
+                <circle cx="102" cy="58" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="70" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="82" r="2.2" fill="#30363D" />
+                <rect x="10" y="92" width="58" height="4" rx="2" fill="#21262D" />
+                <rect x="10" y="100" width="38" height="4" rx="2" fill="#1B212A" />
+              </g>
+              <g transform="translate(0, 512)">
+                <rect x="0" y="0" width="114" height="118" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1" />
+                <polygon points="52,48 52,62 64,55" fill="none" stroke="#484F58" stroke-width="1.4" stroke-linejoin="round" />
+                <circle cx="102" cy="58" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="70" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="82" r="2.2" fill="#30363D" />
+                <rect x="10" y="92" width="58" height="4" rx="2" fill="#21262D" />
+                <rect x="10" y="100" width="38" height="4" rx="2" fill="#1B212A" />
+              </g>
+              <g transform="translate(0, 640)">
+                <rect x="0" y="0" width="114" height="118" rx="8" fill="#11161D" stroke="#21262D" stroke-width="1" />
+                <polygon points="52,48 52,62 64,55" fill="none" stroke="#484F58" stroke-width="1.4" stroke-linejoin="round" />
+                <circle cx="102" cy="58" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="70" r="2.2" fill="#30363D" />
+                <circle cx="102" cy="82" r="2.2" fill="#30363D" />
+                <rect x="10" y="92" width="58" height="4" rx="2" fill="#21262D" />
+                <rect x="10" y="100" width="38" height="4" rx="2" fill="#1B212A" />
+              </g>
+              </g>
+            </g>
+            <!-- Subtle Upward Swipe Touch Cue -->
+            <g transform="translate(66, 170)">
+              <circle class="finger-cue" cx="0" cy="0" r="6" fill="none" stroke="#E6EDF3" stroke-width="1.2" />
+            </g>
+          </g>
         </g>
       </g>
-
-      <text x="16" y="64" fill="#E6EDF3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700">Somehow compiles -&gt; Push</text>
-      <rect x="16" y="76" width="224" height="26" rx="6" fill="#06090F" stroke="#21262D" stroke-width="1" />
-      <text x="24" y="93" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">git push origin main</text>
-
-      <text x="16" y="121" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">DO NOT TOUCH ANYTHING</text>
-    </g>
-
-    <!-- Bottom Telemetry Strip -->
-    <rect x="26" y="240" width="1148" height="28" rx="8" fill="#090D13" stroke="#21262D" stroke-width="1" />
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">
-      <text x="165" y="258" text-anchor="middle" fill="#8B949E">
-        time_to_prod: <tspan fill="#22D3EE" font-weight="700">11m</tspan>
-      </text>
-      <text x="455" y="258" text-anchor="middle" fill="#8B949E">
-        lines_understood: <tspan fill="#4ADE80" font-weight="700">3</tspan>
-      </text>
-      <text x="745" y="258" text-anchor="middle" fill="#8B949E">
-        rollback_plan: <tspan fill="#FACC15" font-weight="700">pray()</tspan>
-      </text>
-      <text x="1035" y="258" text-anchor="middle" fill="#8B949E">
-        stack_overflow: <tspan fill="#F472B6" font-weight="700">404</tspan>
-      </text>
     </g>
   </g>
 
-  <!-- Crisp outer window border -->
-  <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="17.5" ry="17.5" fill="none" stroke="url(#borderGrad)" stroke-width="1.5" />
+  <rect x="0.5" y="0.5" width="1199" height="479" rx="11.5" ry="11.5" fill="none" stroke="#21262D" stroke-width="1" />
 </svg>

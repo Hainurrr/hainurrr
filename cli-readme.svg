@@ -1,147 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-label="Hainur Fadillah - AI CLI Generating GitHub Profile README">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 364" width="1200" height="364" role="img" aria-label="Hainur Fadillah - AI CLI Terminal">
   <defs>
     <clipPath id="winClip">
-      <rect x="0" y="0" width="1200" height="430" rx="18" ry="18" />
+      <rect x="0" y="0" width="1200" height="364" rx="12" ry="12" />
     </clipPath>
 
-    <!-- Typing clip masks (userSpaceOnUse inside x=46 group) -->
     <clipPath id="typeClip1">
-      <rect class="type-mask-1" x="0" y="70" width="530" height="24" />
+      <rect class="type-mask-1" x="0" y="60" width="1120" height="28" />
     </clipPath>
     <clipPath id="typeClip2">
-      <rect class="type-mask-2" x="0" y="256" width="530" height="24" />
+      <rect class="type-mask-2" x="0" y="244" width="1120" height="28" />
     </clipPath>
 
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B0F17" />
-      <stop offset="55%" stop-color="#0D1117" />
-      <stop offset="100%" stop-color="#080C12" />
-    </linearGradient>
-
-    <pattern id="dotGrid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#30363D" fill-opacity="0.52" />
-    </pattern>
-
-    <radialGradient id="glowCyan" cx="22%" cy="28%" r="46%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="glowLime" cx="80%" cy="70%" r="48%">
-      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.15" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
-    </radialGradient>
-
-    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE" />
-      <stop offset="52%" stop-color="#4ADE80" />
-      <stop offset="100%" stop-color="#A3E635" />
-    </linearGradient>
-
-    <linearGradient id="vibeOverflowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE" />
-      <stop offset="45%" stop-color="#4ADE80" />
-      <stop offset="78%" stop-color="#FACC15" />
-      <stop offset="100%" stop-color="#F472B6" />
-    </linearGradient>
-
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.48" />
-      <stop offset="50%" stop-color="#30363D" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#4ADE80" stop-opacity="0.48" />
-    </linearGradient>
-
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" result="b" />
-      <feMerge>
-        <feMergeNode in="b" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-
     <style>
-      .type-mask-1 { transform-origin: 0px 0px; animation: typePrompt1 20s steps(48, end) infinite; }
-      .type-mask-2 { transform-origin: 0px 0px; animation: typePrompt2 20s steps(36, end) infinite; }
+      .type-mask-1 { transform-origin: 0px 0px; animation: typePrompt1 16s steps(52, end) infinite; }
+      .type-mask-2 { transform-origin: 0px 0px; animation: typePrompt2 16s steps(40, end) infinite; }
 
-      .step-think { animation: stepThink 20s ease-out infinite; }
-      .step-1 { animation: stepLog1 20s ease-out infinite; }
-      .step-2 { animation: stepLog2 20s ease-out infinite; }
-      .step-3 { animation: stepLog3 20s ease-out infinite; }
-      .step-4 { animation: stepLog4 20s ease-out infinite; }
-      .ai-reply { animation: aiReplyShow 20s ease-out infinite; }
-      .cli-done { animation: cliDoneShow 20s ease-out infinite; }
-
-      .skeleton-pane { animation: skeletonShow 20s ease-in-out infinite; }
-      .preview-card { animation: previewReveal 20s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
-      .vibe-bar { transform-origin: 96px 0px; animation: vibeFill 20s ease-out infinite; }
-      .pulse-dot { transform-origin: 17px 14px; animation: dotPulse 1.8s ease-in-out infinite; }
+      .step-think { animation: stepThink 16s ease-out infinite; }
+      .step-1 { animation: stepLog1 16s ease-out infinite; }
+      .step-2 { animation: stepLog2 16s ease-out infinite; }
+      .step-3 { animation: stepLog3 16s ease-out infinite; }
+      .step-4 { animation: stepLog4 16s ease-out infinite; }
+      .ai-reply { animation: aiReplyShow 16s ease-out infinite; }
+      .cli-done { animation: cliDoneShow 16s ease-out infinite; }
       .cursor-blink { animation: cursorBlink 0.9s steps(1) infinite; }
 
       @keyframes typePrompt1 {
         0%, 2% { transform: scaleX(0); }
-        13%, 94% { transform: scaleX(1); }
+        14%, 94% { transform: scaleX(1); }
         98%, 100% { transform: scaleX(0); }
       }
       @keyframes stepThink {
-        0%, 14% { opacity: 0; transform: translateY(4px); }
-        16%, 94% { opacity: 1; transform: translateY(0px); }
+        0%, 15% { opacity: 0; transform: translateY(4px); }
+        18%, 94% { opacity: 1; transform: translateY(0px); }
         98%, 100% { opacity: 0; }
       }
       @keyframes stepLog1 {
-        0%, 18% { opacity: 0; transform: translateY(4px); }
-        20%, 94% { opacity: 1; transform: translateY(0px); }
-        98%, 100% { opacity: 0; }
-      }
-      @keyframes stepLog2 {
-        0%, 21% { opacity: 0; transform: translateY(4px); }
+        0%, 20% { opacity: 0; transform: translateY(4px); }
         23%, 94% { opacity: 1; transform: translateY(0px); }
         98%, 100% { opacity: 0; }
       }
-      @keyframes stepLog3 {
+      @keyframes stepLog2 {
         0%, 24% { opacity: 0; transform: translateY(4px); }
-        26%, 94% { opacity: 1; transform: translateY(0px); }
+        27%, 94% { opacity: 1; transform: translateY(0px); }
+        98%, 100% { opacity: 0; }
+      }
+      @keyframes stepLog3 {
+        0%, 28% { opacity: 0; transform: translateY(4px); }
+        31%, 94% { opacity: 1; transform: translateY(0px); }
         98%, 100% { opacity: 0; }
       }
       @keyframes stepLog4 {
-        0%, 27% { opacity: 0; transform: translateY(4px); }
-        29%, 94% { opacity: 1; transform: translateY(0px); }
+        0%, 32% { opacity: 0; transform: translateY(4px); }
+        35%, 94% { opacity: 1; transform: translateY(0px); }
         98%, 100% { opacity: 0; }
       }
       @keyframes typePrompt2 {
-        0%, 33% { transform: scaleX(0); }
-        41%, 94% { transform: scaleX(1); }
+        0%, 39% { transform: scaleX(0); }
+        49%, 94% { transform: scaleX(1); }
         98%, 100% { transform: scaleX(0); }
       }
       @keyframes aiReplyShow {
-        0%, 42% { opacity: 0; transform: translateY(4px); }
-        44%, 94% { opacity: 1; transform: translateY(0px); }
+        0%, 51% { opacity: 0; transform: translateY(4px); }
+        54%, 94% { opacity: 1; transform: translateY(0px); }
         98%, 100% { opacity: 0; }
       }
       @keyframes cliDoneShow {
-        0%, 46% { opacity: 0; }
-        48%, 94% { opacity: 1; }
+        0%, 57% { opacity: 0; }
+        60%, 94% { opacity: 1; }
         98%, 100% { opacity: 0; }
-      }
-
-      @keyframes skeletonShow {
-        0%, 2% { opacity: 0.45; }
-        12%, 23% { opacity: 0.95; }
-        27%, 96% { opacity: 0; }
-        100% { opacity: 0.45; }
-      }
-      @keyframes previewReveal {
-        0%, 25% { opacity: 0; transform: translateY(10px) scale(0.985); }
-        30%, 94% { opacity: 1; transform: translateY(0px) scale(1); }
-        98%, 100% { opacity: 0; transform: translateY(6px) scale(0.99); }
-      }
-      @keyframes vibeFill {
-        0%, 29% { transform: scaleX(0.05); }
-        38%, 94% { transform: scaleX(1); }
-        98%, 100% { transform: scaleX(0.05); }
-      }
-      @keyframes dotPulse {
-        0%, 100% { opacity: 0.45; transform: scale(0.9); }
-        50% { opacity: 1; transform: scale(1.12); }
       }
       @keyframes cursorBlink {
         0%, 49% { opacity: 1; }
@@ -151,271 +77,99 @@
   </defs>
 
   <g clip-path="url(#winClip)">
-    <!-- Background -->
-    <rect x="0" y="0" width="1200" height="430" fill="url(#bgGrad)" />
-    <rect x="0" y="0" width="1200" height="430" fill="url(#dotGrid)" />
-    <rect x="0" y="0" width="1200" height="430" fill="url(#glowCyan)" />
-    <rect x="0" y="0" width="1200" height="430" fill="url(#glowLime)" />
+    <!-- Minimalist Terminal Surface -->
+    <rect x="0" y="0" width="1200" height="364" fill="#0D1117" />
 
-    <!-- Top IDE Window Bar -->
-    <rect x="0" y="0" width="1200" height="42" fill="#161B22" />
-    <line x1="0" y1="42" x2="1200" y2="42" stroke="#30363D" stroke-width="1" />
-    <circle cx="26" cy="21" r="6" fill="#FF5F56" />
-    <circle cx="46" cy="21" r="6" fill="#FFBD2E" />
-    <circle cx="66" cy="21" r="6" fill="#27C93F" />
+    <!-- Top Terminal Bar (y=0..40) -->
+    <rect x="0" y="0" width="1200" height="40" fill="#161B22" />
+    <line x1="0" y1="40" x2="1200" y2="40" stroke="#21262D" stroke-width="1" />
+    <circle cx="24" cy="20" r="5" fill="#FF5F56" />
+    <circle cx="42" cy="20" r="5" fill="#FFBD2E" />
+    <circle cx="60" cy="20" r="5" fill="#27C93F" />
+
     <text
       x="600"
-      y="25"
+      y="24.5"
       text-anchor="middle"
       fill="#8B949E"
       font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-      font-size="12.5"
+      font-size="12"
       font-weight="600"
     >
       hainurrr@vibe-cli ~ /Hainurrr
     </text>
-    <rect x="1008" y="10" width="168" height="22" rx="11" fill="#1B212C" stroke="#F472B6" stroke-opacity="0.38" stroke-width="1" />
-    <text
-      x="1092"
-      y="24.5"
-      text-anchor="middle"
-      fill="#F9A8D4"
-      font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-      font-size="10.5"
-      font-weight="600"
-    >
-      tokens burned: 42,069
-    </text>
 
-    <!-- LEFT PANE: AGENT CLI -->
-    <rect x="26" y="60" width="564" height="346" rx="12" fill="#090D13" stroke="#30363D" stroke-width="1.2" />
-    <line x1="26" y1="92" x2="590" y2="92" stroke="#21262D" stroke-width="1" />
-    <circle cx="44" cy="76" r="4" fill="#22D3EE" />
     <text
-      x="56"
-      y="80"
-      fill="#C9D1D9"
-      font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-      font-size="11.5"
-      font-weight="700"
-      letter-spacing="0.8"
-    >
-      AGENT CLI
-    </text>
-    <text
-      x="574"
-      y="80"
+      x="1176"
+      y="24.5"
       text-anchor="end"
       fill="#6E7681"
       font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
       font-size="11"
     >
-      model: pure-vibes-v4
+      model: pure-vibes-v4 · tokens: 42,069
     </text>
 
-    <!-- CLI Lines Container -->
-    <g transform="translate(44, 40)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+    <!-- Full-Width CLI Lines Container -->
+    <g transform="translate(36, 0)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">
       <!-- Typing Prompt 1 -->
       <g clip-path="url(#typeClip1)">
-        <text x="0" y="86" fill="#22D3EE" font-weight="700">&gt; vibe</text>
-        <text x="52" y="86" fill="#F0FDF4">"make me a cool github readme, no mistakes"</text>
+        <text x="0" y="80">
+          <tspan fill="#3FB950" font-weight="700">&gt; vibe</tspan>
+          <tspan dx="8" fill="#E6EDF3">"make me a cool github readme, no mistakes"</tspan>
+        </text>
       </g>
 
-      <!-- Thinking Status -->
-      <text class="step-think" x="0" y="114" fill="#A5B4FC" font-size="12">
-        [*] Auditing repo... 96% TAB presses detected
+      <!-- Identity & Audit -->
+      <text class="step-think" x="0" y="114" fill="#8B949E" font-size="13">
+        [*] dev: Hainur Fadillah (@Hainurrr) | Fullstack · Data Analytics · Cloud &amp; AI
       </text>
 
-      <!-- Funny Step Logs -->
-      <text class="step-1" x="0" y="142" fill="#4ADE80" font-size="12">
+      <!-- Step Logs -->
+      <text class="step-1" x="0" y="146" fill="#3FB950" font-size="13">
         [+] Stripped "passionate self-starter" buzzwords
       </text>
-      <text class="step-2" x="0" y="166" fill="#4ADE80" font-size="12">
-        [+] Replaced 400 pages of docs with 1 prompt
+      <text class="step-2" x="0" y="172" fill="#3FB950" font-size="13">
+        [+] Audited repo: high TAB velocity, human diff review enabled
       </text>
-      <text class="step-3" x="0" y="190" fill="#67E8F9" font-size="12">
-        [+] Set confidence_pushing_to_main = 147%
+      <text class="step-3" x="0" y="198" fill="#79C0FF" font-size="13">
+        [+] Set gravity = false, confidence_pushing_to_main = 147%
       </text>
-      <text class="step-4" x="0" y="214" fill="#FDBA74" font-size="12">
+      <text class="step-4" x="0" y="224" fill="#D29922" font-size="13">
         [!] 0 errors, 847 warnings (politely ignored)
       </text>
 
-      <!-- Typing Follow-up Question -->
+      <!-- Follow-up Question -->
       <g clip-path="url(#typeClip2)">
-        <text x="0" y="272" fill="#22D3EE" font-weight="700">&gt; me:</text>
-        <text x="46" y="272" fill="#E6EDF3">"looks fire. did you even test it?"</text>
+        <text x="0" y="264">
+          <tspan fill="#79C0FF" font-weight="700">&gt; me:</tspan>
+          <tspan dx="8" fill="#E6EDF3">"looks fire. did you even test it?"</tspan>
+        </text>
       </g>
 
       <!-- Deadpan AI Reply -->
-      <text class="ai-reply" x="0" y="298" fill="#FDE68A" font-size="12.5">
-        <tspan fill="#4ADE80" font-weight="700">&gt; ai:</tspan>
-        <tspan dx="6">"No. Shipped straight to main. Good luck."</tspan>
+      <text class="ai-reply" x="0" y="292" font-size="13.5">
+        <tspan fill="#3FB950" font-weight="700">&gt; ai:</tspan>
+        <tspan dx="8" fill="#D29922">"Build passed locally. Shipped straight to main. Good luck."</tspan>
       </text>
-
-      <!-- Final CLI Ready Bar + Blinking Cursor -->
-      <g transform="translate(0, 326)">
-        <g class="cli-done">
-          <rect x="0" y="0" width="152" height="24" rx="6" fill="#132A1F" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1" />
-          <text x="10" y="16" fill="#86EFAC" font-size="11.5" font-weight="700">[+] README.md ready</text>
-
-          <rect x="162" y="0" width="114" height="24" rx="6" fill="#161E29" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1" />
-          <text x="172" y="16" fill="#67E8F9" font-size="11.5" font-weight="600">[TAB] accept</text>
-
-          <rect x="286" y="0" width="122" height="24" rx="6" fill="#22171B" stroke="#F472B6" stroke-opacity="0.45" stroke-width="1" />
-          <text x="296" y="16" fill="#F9A8D4" font-size="11.5" font-weight="600">[CTRL+Z] cry</text>
-
-          <rect class="cursor-blink" x="420" y="4" width="8" height="16" rx="1" fill="#4ADE80" />
-        </g>
-      </g>
     </g>
 
-    <!-- RIGHT PANE: LIVE PREVIEW (README.md) -->
-    <rect x="610" y="60" width="564" height="346" rx="12" fill="#0B1018" stroke="#30363D" stroke-width="1.2" />
-    <line x1="610" y1="92" x2="1174" y2="92" stroke="#21262D" stroke-width="1" />
-    <circle cx="628" cy="76" r="4" fill="#4ADE80" />
-    <text
-      x="640"
-      y="80"
-      fill="#C9D1D9"
-      font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-      font-size="11.5"
-      font-weight="700"
-      letter-spacing="0.8"
-    >
-      PREVIEW: README.md
-    </text>
-    <text
-      x="1158"
-      y="80"
-      text-anchor="end"
-      fill="#4ADE80"
-      font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-      font-size="11"
-      font-weight="600"
-    >
-      LIVE RENDER
-    </text>
+    <!-- Bottom Action Pills + Blinking Cursor -->
+    <g transform="translate(36, 316)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">
+      <g class="cli-done">
+        <rect x="0" y="0" width="160" height="26" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+        <text x="80" y="17" text-anchor="middle" fill="#3FB950" font-weight="700">[+] README.md ready</text>
 
-    <!-- Skeleton Loading State (0%..25%) -->
-    <g transform="translate(636, 118)">
-      <g class="skeleton-pane">
-        <rect x="0" y="0" width="180" height="22" rx="11" fill="#161D29" />
-        <rect x="0" y="42" width="320" height="38" rx="8" fill="#161D29" />
-        <rect x="0" y="92" width="420" height="14" rx="7" fill="#161D29" />
-        <rect x="0" y="124" width="512" height="106" rx="10" fill="#131924" stroke="#21262D" stroke-width="1" />
-        <text
-          x="256"
-          y="182"
-          text-anchor="middle"
-          fill="#67E8F9"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-          font-size="13"
-          font-weight="600"
-        >
-          compiling_vibes.tsx... please hold
-        </text>
-      </g>
-    </g>
+        <rect x="172" y="0" width="118" height="26" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+        <text x="231" y="17" text-anchor="middle" fill="#E6EDF3" font-weight="600">[TAB] accept</text>
 
-    <!-- Generated README Preview Card (25%..95%) -->
-    <g transform="translate(636, 112)">
-      <g class="preview-card">
-      <!-- Badge -->
-      <rect x="0" y="0" width="224" height="28" rx="14" fill="#0F1F18" stroke="#4ADE80" stroke-opacity="0.48" stroke-width="1" />
-      <circle class="pulse-dot" cx="17" cy="14" r="4" fill="#4ADE80" />
-      <text
-        x="30"
-        y="18"
-        fill="#86EFAC"
-        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        font-size="11"
-        font-weight="700"
-        letter-spacing="0.6"
-      >
-        GENERATED BY PURE VIBES
-      </text>
+        <rect x="302" y="0" width="124" height="26" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+        <text x="364" y="17" text-anchor="middle" fill="#8B949E" font-weight="600">[CTRL+Z] cry</text>
 
-      <!-- Name & Tag -->
-      <text
-        x="0"
-        y="72"
-        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-        font-size="40"
-        font-weight="800"
-        letter-spacing="-1.2"
-        fill="url(#nameGrad)"
-      >
-        Hainur Fadillah
-      </text>
-      <text
-        x="308"
-        y="70"
-        fill="#8B949E"
-        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        font-size="14"
-        font-weight="500"
-      >
-        @Hainurrr
-      </text>
-
-      <!-- Role Line -->
-      <text
-        x="0"
-        y="98"
-        fill="#D1D5DB"
-        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-        font-size="14.5"
-        font-weight="500"
-      >
-        Fullstack · Data Analytics · Cloud &amp; AI
-      </text>
-
-      <!-- Spec Box Inside Card -->
-      <rect x="0" y="116" width="512" height="128" rx="10" fill="#070A0F" stroke="#262E3D" stroke-width="1.1" />
-      <g transform="translate(18, 140)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
-        <text x="0" y="0" fill="#6E7681">workflow  :</text>
-        <text x="96" y="0" fill="#E6EDF3">prompt -&gt; TAB -&gt; pray -&gt; push</text>
-
-        <text x="0" y="24" fill="#6E7681">debugger  :</text>
-        <text x="96" y="24" fill="#FDE68A">console.log("bro why")</text>
-
-        <text x="0" y="48" fill="#6E7681">gravity   :</text>
-        <text x="96" y="48" fill="#67E8F9">false</text>
-        <text x="158" y="48" fill="#6E7681">// ship fast, read later</text>
-
-        <text x="0" y="74" fill="#6E7681">vibe_lvl  :</text>
-        <!-- Meter track & overflowing fill bar -->
-        <rect x="96" y="62" width="286" height="13" rx="6.5" fill="#18202C" stroke="#334155" stroke-width="1" />
-        <rect class="vibe-bar" x="96" y="62" width="320" height="13" rx="6.5" fill="url(#vibeOverflowGrad)" filter="url(#softGlow)" />
-        <line x1="382" y1="58" x2="382" y2="79" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2 2" />
-        <text x="424" y="73" fill="#FACC15" font-weight="700">147%</text>
-      </g>
-
-      <!-- Tiny Card Footer -->
-      <text
-        x="0"
-        y="268"
-        fill="#8B949E"
-        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        font-size="11.5"
-      >
-        built without reading a single doc (allegedly)
-      </text>
-      <text
-        x="512"
-        y="268"
-        text-anchor="end"
-        fill="#F472B6"
-        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        font-size="11.5"
-        font-weight="600"
-      >
-        curious, huh?
-      </text>
+        <rect class="cursor-blink" x="440" y="5" width="8" height="16" rx="1" fill="#3FB950" />
       </g>
     </g>
   </g>
 
-  <!-- Crisp outer window border -->
-  <rect x="0.75" y="0.75" width="1198.5" height="428.5" rx="17.5" ry="17.5" fill="none" stroke="url(#borderGrad)" stroke-width="1.5" />
+  <rect x="0.5" y="0.5" width="1199" height="363" rx="11.5" ry="11.5" fill="none" stroke="#21262D" stroke-width="1" />
 </svg>
