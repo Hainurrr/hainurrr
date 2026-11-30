@@ -218,7 +218,7 @@
       <!-- Typing Prompt 1 -->
       <g clip-path="url(#typeClip1)">
         <text x="0" y="86" fill="#22D3EE" font-weight="700">&gt; vibe</text>
-        <text x="52" y="86" fill="#F0FDF4">"make me a cool readme, funny, no cringe"</text>
+        <text x="52" y="86" fill="#F0FDF4">"make me a cool github readme, no mistakes"</text>
       </g>
 
       <!-- Thinking Status -->
@@ -253,17 +253,19 @@
       </text>
 
       <!-- Final CLI Ready Bar + Blinking Cursor -->
-      <g class="cli-done" transform="translate(0, 326)">
-        <rect x="0" y="0" width="152" height="24" rx="6" fill="#132A1F" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1" />
-        <text x="10" y="16" fill="#86EFAC" font-size="11.5" font-weight="700">[+] README.md ready</text>
+      <g transform="translate(0, 326)">
+        <g class="cli-done">
+          <rect x="0" y="0" width="152" height="24" rx="6" fill="#132A1F" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1" />
+          <text x="10" y="16" fill="#86EFAC" font-size="11.5" font-weight="700">[+] README.md ready</text>
 
-        <rect x="162" y="0" width="114" height="24" rx="6" fill="#161E29" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1" />
-        <text x="172" y="16" fill="#67E8F9" font-size="11.5" font-weight="600">[TAB] accept</text>
+          <rect x="162" y="0" width="114" height="24" rx="6" fill="#161E29" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1" />
+          <text x="172" y="16" fill="#67E8F9" font-size="11.5" font-weight="600">[TAB] accept</text>
 
-        <rect x="286" y="0" width="122" height="24" rx="6" fill="#22171B" stroke="#F472B6" stroke-opacity="0.45" stroke-width="1" />
-        <text x="296" y="16" fill="#F9A8D4" font-size="11.5" font-weight="600">[CTRL+Z] cry</text>
+          <rect x="286" y="0" width="122" height="24" rx="6" fill="#22171B" stroke="#F472B6" stroke-opacity="0.45" stroke-width="1" />
+          <text x="296" y="16" fill="#F9A8D4" font-size="11.5" font-weight="600">[CTRL+Z] cry</text>
 
-        <rect class="cursor-blink" x="420" y="4" width="8" height="16" rx="1" fill="#4ADE80" />
+          <rect class="cursor-blink" x="420" y="4" width="8" height="16" rx="1" fill="#4ADE80" />
+        </g>
       </g>
     </g>
 
@@ -295,26 +297,29 @@
     </text>
 
     <!-- Skeleton Loading State (0%..25%) -->
-    <g class="skeleton-pane" transform="translate(636, 118)">
-      <rect x="0" y="0" width="180" height="22" rx="11" fill="#161D29" />
-      <rect x="0" y="42" width="320" height="38" rx="8" fill="#161D29" />
-      <rect x="0" y="92" width="420" height="14" rx="7" fill="#161D29" />
-      <rect x="0" y="124" width="512" height="106" rx="10" fill="#131924" stroke="#21262D" stroke-width="1" />
-      <text
-        x="256"
-        y="182"
-        text-anchor="middle"
-        fill="#67E8F9"
-        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        font-size="13"
-        font-weight="600"
-      >
-        compiling_vibes.tsx... please hold
-      </text>
+    <g transform="translate(636, 118)">
+      <g class="skeleton-pane">
+        <rect x="0" y="0" width="180" height="22" rx="11" fill="#161D29" />
+        <rect x="0" y="42" width="320" height="38" rx="8" fill="#161D29" />
+        <rect x="0" y="92" width="420" height="14" rx="7" fill="#161D29" />
+        <rect x="0" y="124" width="512" height="106" rx="10" fill="#131924" stroke="#21262D" stroke-width="1" />
+        <text
+          x="256"
+          y="182"
+          text-anchor="middle"
+          fill="#67E8F9"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="13"
+          font-weight="600"
+        >
+          compiling_vibes.tsx... please hold
+        </text>
+      </g>
     </g>
 
     <!-- Generated README Preview Card (25%..95%) -->
-    <g class="preview-card" transform="translate(636, 112)">
+    <g transform="translate(636, 112)">
+      <g class="preview-card">
       <!-- Badge -->
       <rect x="0" y="0" width="224" height="28" rx="14" fill="#0F1F18" stroke="#4ADE80" stroke-opacity="0.48" stroke-width="1" />
       <circle class="pulse-dot" cx="17" cy="14" r="4" fill="#4ADE80" />
@@ -380,8 +385,9 @@
 
         <text x="0" y="74" fill="#6E7681">vibe_lvl  :</text>
         <!-- Meter track & overflowing fill bar -->
-        <rect x="96" y="62" width="286" height="13" rx="6.5" fill="#18202C" />
+        <rect x="96" y="62" width="286" height="13" rx="6.5" fill="#18202C" stroke="#334155" stroke-width="1" />
         <rect class="vibe-bar" x="96" y="62" width="320" height="13" rx="6.5" fill="url(#vibeOverflowGrad)" filter="url(#softGlow)" />
+        <line x1="382" y1="58" x2="382" y2="79" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2 2" />
         <text x="424" y="73" fill="#FACC15" font-weight="700">147%</text>
       </g>
 
@@ -406,6 +412,7 @@
       >
         curious, huh?
       </text>
+      </g>
     </g>
   </g>
 
